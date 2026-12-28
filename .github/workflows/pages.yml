@@ -28,6 +28,10 @@ jobs:
           for bundle in portfolio demos protocolx pets font; do
             unzip -nq "$bundle.zip" -d _site
           done
+          echo 'd8180178fc25a42a30dd8a3860ae3f051a5ac4cc1673ef535b90caa4a8928686  additions.zip' | sha256sum -c -
+          unzip -oq additions.zip -d _site
+          test -s _site/trials/food/index.html
+          test -s _site/trials/star/index.html
           test -s _site/index.html
           test -s _site/media/protocolx/main.dart.js
           test -s _site/trials/daily/edition.js
