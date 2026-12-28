@@ -30,6 +30,9 @@ jobs:
           done
           echo 'c05680f7d981ef5f38f22225fcaa4a3e37feb0ee0a52dc9f89dbb2e99bea9087  additions.zip' | sha256sum -c -
           unzip -oq additions.zip -d _site
+          base64 --decode mobile.zip.b64 > mobile.zip
+          echo '18117c496057d6abc2e5e4e15ecd49a3b12cb7048b4bf004868beb0163affd65  mobile.zip' | sha256sum -c -
+          unzip -oq mobile.zip -d _site
           test -s _site/trials/food/index.html
           test -s _site/trials/star/index.html
           test -s _site/index.html
